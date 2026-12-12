@@ -3,75 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumen</title>
+<title>Lumen — a launcher for your Minecraft server</title>
+<meta name="description" content="Lumen signs you in, keeps your modpack up to date, and drops you straight into your Minecraft server. A small, private, non-commercial project in development.">
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 3rem auto; padding: 0 1.25rem; color: #2a2118; background: #f7f1e5; line-height: 1.6; }
-  h1 { margin-bottom: .2rem; }
-  h2 { margin-top: 2.2rem; border-bottom: 1px solid #d9ccae; padding-bottom: .2rem; }
-  .tag { color: #8a6a2a; margin-top: 0; font-size: 1.1rem; }
-  .note { background: #ece3d0; border-left: 4px solid #8a6a2a; padding: .6rem 1rem; border-radius: 3px; }
-  .soon { color: #8a6a2a; font-weight: 600; }
-  code { background: #ece3d0; padding: .1rem .3rem; border-radius: 3px; }
-  footer { margin-top: 3rem; font-size: .9rem; color: #6b5a40; }
+  :root {
+    --bg: #f8f3e8; --surface: #fffdf8; --ink: #2a2118; --muted: #6b5a40;
+    --brass: #a8802f; --brass-dark: #7d5d1d; --line: #e4d8bd; --glow: #f6d98a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17120c; --surface: #211a11; --ink: #f2e9d6; --muted: #bba98a;
+            --brass: #d9a94a; --brass-dark: #f0c56a; --line: #3a2f1f; --glow: #6b4f17; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--ink); line-height: 1.65; }
+  a { color: var(--brass-dark); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 3.5rem; }
+  .brand { display: flex; align-items: center; gap: .55rem; font-weight: 700; font-size: 1.15rem; letter-spacing: .02em; color: var(--ink); text-decoration: none; }
+  .links a { margin-left: 1.4rem; text-decoration: none; color: var(--muted); font-size: .95rem; }
+  .links a:hover { color: var(--ink); }
+
+  .hero { text-align: center; padding: 5rem 0 4rem;
+          background: radial-gradient(60% 70% at 50% 0%, var(--glow) 0%, transparent 70%); }
+  .badge { display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+           color: var(--brass-dark); border: 1px solid var(--brass); border-radius: 999px; padding: .25rem .8rem; }
+  h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.1; margin: 1.2rem 0 1rem; letter-spacing: -.02em; }
+  .lead { max-width: 620px; margin: 0 auto 2rem; font-size: 1.15rem; color: var(--muted); }
+  .cta { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: .7rem 1.4rem; border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .btn.primary { background: var(--brass); color: #fff; }
+  .btn.primary:hover { background: var(--brass-dark); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+  .btn.disabled { opacity: .55; cursor: not-allowed; border: 1px dashed var(--brass); color: var(--muted); background: transparent; }
+
+  section { padding: 3.5rem 0; }
+  section h2 { font-size: 1.8rem; margin: 0 0 .5rem; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 2rem; max-width: 640px; }
+
+  .grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.3rem; }
+  .card h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .icon { width: 2.2rem; height: 2.2rem; border-radius: 9px; display: grid; place-items: center;
+          background: var(--glow); margin-bottom: .8rem; font-size: 1.1rem; }
+
+  .steps { counter-reset: step; display: grid; gap: 1rem; padding: 0; list-style: none; }
+  .steps li { counter-increment: step; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+              padding: 1.2rem 1.3rem 1.2rem 4rem; position: relative; }
+  .steps li::before { content: counter(step); position: absolute; left: 1.2rem; top: 1.1rem; width: 2rem; height: 2rem;
+                      border-radius: 50%; background: var(--brass); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .steps strong { display: block; margin-bottom: .15rem; }
+  .steps span { color: var(--muted); font-size: .95rem; }
+
+  .two { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .two ul { margin: .4rem 0 0; padding-left: 1.2rem; color: var(--muted); }
+  .two li { margin: .35rem 0; }
+
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.2rem; margin-bottom: .7rem; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: .6rem 0 0; }
+
+  .status { list-style: none; padding: 0; margin: 0; }
+  .status li { display: flex; gap: .8rem; align-items: baseline; padding: .65rem 0; border-bottom: 1px solid var(--line); }
+  .pill { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: .15rem .55rem; border-radius: 999px; white-space: nowrap; }
+  .pill.todo { background: var(--line); color: var(--muted); }
+  .pill.wip { background: var(--glow); color: var(--brass-dark); }
+
+  footer { border-top: 1px solid var(--line); padding: 2.2rem 0 3rem; color: var(--muted); font-size: .88rem; }
+  :focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 </style>
 </head>
 <body>
 
-<h1>Lumen</h1>
-<p class="tag">A small launcher that signs you in, keeps your modpack up to date, and drops you straight into your Minecraft server.</p>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span aria-hidden="true">✦</span> Lumen</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#trust">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a href="#status">Status</a>
+    </div>
+  </div>
+</nav>
 
-<div class="note">
-  <strong>Status: in development.</strong> Lumen is not released yet. This page describes what it is for and how it will work, and it will be updated as the project progresses.
-</div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="badge">In development</span>
+    <h1>Press Play.<br>You're in the server.</h1>
+    <p class="lead">Lumen signs you in, keeps your modpack up to date, and drops you straight into your Minecraft server — no manual downloads, no hunting for mods.</p>
+    <div class="cta">
+      <a class="btn primary" href="#how">See how it works</a>
+      <span class="btn disabled" aria-disabled="true" title="Not released yet">Download — coming soon</span>
+    </div>
+  </div>
+</header>
 
-<h2>About</h2>
-<p>Lumen is a non-commercial, personal project built for a small group of friends who play on the same private Minecraft Java Edition server. It is not a commercial product and does not sell anything.</p>
-<p>The goal is simple: press <strong>Play</strong> and be in the server. No manual downloads, no manual updates, and no hunting for mods.</p>
+<main>
+<section id="features">
+  <div class="wrap">
+    <h2>What Lumen is for</h2>
+    <p class="sub">A small, non-commercial launcher built for a group of friends on one private Minecraft Java Edition server, and designed to work for more than one.</p>
+    <div class="grid">
+      <div class="card"><div class="icon" aria-hidden="true">🔑</div><h3>Your own sign-in</h3><p>Log in with the Microsoft account you already own, through Microsoft's standard sign-in.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">⟳</div><h3>Always up to date</h3><p>On launch, Lumen compares your files with the server's published version and downloads only what changed.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">▶</div><h3>Straight to the server</h3><p>One button starts the official game with the right loader installed and connects you to the server.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">▦</div><h3>Many servers, one app</h3><p>Each server keeps its own modpack and settings, kept separate from the others.</p></div>
+    </div>
+  </div>
+</section>
 
-<h2>What it will do</h2>
-<ul>
-  <li><strong>Sign in with your own Microsoft account.</strong> Lumen uses Microsoft's normal sign-in, so you log in with the account you already own.</li>
-  <li><strong>Keep the modpack up to date.</strong> On launch, Lumen compares your files with the server owner's published version and downloads only what changed.</li>
-  <li><strong>Start the official game and join the server.</strong> Lumen launches the official Minecraft game with NeoForge installed and connects you to the server.</li>
-  <li><strong>Support more than one server.</strong> Each server keeps its own modpack and settings, separate from the others.</li>
-</ul>
+<section id="how">
+  <div class="wrap">
+    <h2>How it will work</h2>
+    <p class="sub">Three steps from opening the app to standing in the world.</p>
+    <ol class="steps">
+      <li><strong>Sign in</strong><span>Log in once with your Microsoft account. Lumen never sees or stores your password.</span></li>
+      <li><strong>Update</strong><span>Lumen checks the server owner's published version and downloads any new or changed mods, configs and packs.</span></li>
+      <li><strong>Play</strong><span>Lumen starts the official game and joins the server for you.</span></li>
+    </ol>
+  </div>
+</section>
 
-<h2>What it will not do</h2>
-<ul>
-  <li>It does not change gameplay, and it does not add cheats or hacks.</li>
-  <li>It does not store your Microsoft password. Sign-in is handled through Microsoft's own login.</li>
-  <li>It does not reuse another application's sign-in identity.</li>
-  <li>It does not download mods from unknown sources. Files come only from the server owner's host.</li>
-</ul>
+<section id="trust">
+  <div class="wrap">
+    <h2>Privacy and trust</h2>
+    <p class="sub">Lumen is designed to do as little as possible with your data.</p>
+    <div class="two">
+      <div class="card"><h3>What Lumen does</h3><ul>
+        <li>Uses Microsoft's own login to sign you in.</li>
+        <li>Downloads game files from the official Minecraft and NeoForge sources.</li>
+        <li>Downloads modpack files only from the server owner's host.</li>
+      </ul></div>
+      <div class="card"><h3>What Lumen doesn't do</h3><ul>
+        <li>Store your Microsoft password.</li>
+        <li>Change gameplay, or add cheats or hacks.</li>
+        <li>Reuse another application's sign-in identity.</li>
+        <li>Include analytics or tracking.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
 
-<h2>Requirements</h2>
-<ul>
-  <li>A legitimate Minecraft Java Edition account.</li>
-  <li>A computer that can run Minecraft Java Edition.</li>
-  <li>An invitation from the server owner.</li>
-</ul>
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Can I download Lumen now?</summary><p>Not yet. Lumen is still in development, and installation instructions will be published here when it is ready.</p></details>
+    <details><summary>Who can use it?</summary><p>For now, friends of the server owner. If you've been invited and want early access, contact the server owner directly.</p></details>
+    <details><summary>Do I need to buy anything?</summary><p>Lumen is free and non-commercial. You do need your own legitimate Minecraft Java Edition account.</p></details>
+    <details><summary>Is it safe to sign in?</summary><p>Sign-in goes through Microsoft's own login. Lumen is designed never to receive or store your password.</p></details>
+    <details><summary>Is Lumen affiliated with Mojang or Microsoft?</summary><p>No. It is an independent project and is not endorsed by Mojang Studios, Microsoft or NeoForge.</p></details>
+  </div>
+</section>
 
-<h2>How to get it</h2>
-<p><span class="soon">Installation instructions are coming soon.</span></p>
-<p>Lumen is currently only available to friends of the server owner. If you've been invited and want access before release, contact the server owner directly.</p>
-
-<h2>Privacy</h2>
-<p>Lumen is designed to keep your data to a minimum:</p>
-<ul>
-  <li>Your sign-in is handled by Microsoft. Lumen does not receive or store your password.</li>
-  <li>Lumen only contacts the server owner's host for updates and the official Minecraft and NeoForge servers to download the game.</li>
-  <li>No analytics or tracking are included.</li>
-</ul>
-
-<h2>Project status</h2>
-<ul>
-  <li>Microsoft app registration: submitted for review.</li>
-  <li>Launcher: in development.</li>
-  <li>Public release: not planned until development and review are complete.</li>
-</ul>
+<section id="status">
+  <div class="wrap">
+    <h2>Project status</h2>
+    <p class="sub">Where things stand today.</p>
+    <ul class="status">
+      <li><span class="pill wip">In progress</span> Microsoft app registration and approval</li>
+      <li><span class="pill wip">In progress</span> Launcher design and development</li>
+      <li><span class="pill todo">Planned</span> Server-side update service and version check</li>
+      <li><span class="pill todo">Planned</span> Installers and release</li>
+    </ul>
+  </div>
+</section>
+</main>
 
 <footer>
-  Lumen is an independent, non-commercial project. It is not affiliated with, endorsed by, or sponsored by Mojang Studios, Microsoft, or NeoForge. Minecraft is a trademark of Mojang Studios.
+  <div class="wrap">
+    Lumen is an independent, non-commercial project. It is not affiliated with, endorsed by, or sponsored by Mojang Studios, Microsoft, or NeoForge. Minecraft is a trademark of Mojang Studios.
+  </div>
 </footer>
 
 </body>
