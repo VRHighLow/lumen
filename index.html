@@ -5,29 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumen</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 680px; margin: 3rem auto; padding: 0 1.25rem; color: #2a2118; background: #f7f1e5; line-height: 1.6; }
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 3rem auto; padding: 0 1.25rem; color: #2a2118; background: #f7f1e5; line-height: 1.6; }
   h1 { margin-bottom: .2rem; }
-  .tag { color: #8a6a2a; margin-top: 0; }
+  h2 { margin-top: 2.2rem; border-bottom: 1px solid #d9ccae; padding-bottom: .2rem; }
+  .tag { color: #8a6a2a; margin-top: 0; font-size: 1.1rem; }
+  .note { background: #ece3d0; border-left: 4px solid #8a6a2a; padding: .6rem 1rem; border-radius: 3px; }
+  .soon { color: #8a6a2a; font-weight: 600; }
   code { background: #ece3d0; padding: .1rem .3rem; border-radius: 3px; }
+  footer { margin-top: 3rem; font-size: .9rem; color: #6b5a40; }
 </style>
 </head>
 <body>
+
 <h1>Lumen</h1>
-<p class="tag">A small, private launcher for a Minecraft Java Edition server.</p>
-<p>Lumen is a non-commercial launcher built for a small group of friends who play on the same private Minecraft server. Its purpose is to start the official game and join the server directly, with the modpack kept up to date.</p>
-<h2>What it does</h2>
+<p class="tag">A small launcher that signs you in, keeps your modpack up to date, and drops you straight into your Minecraft server.</p>
+
+<div class="note">
+  <strong>Status: in development.</strong> Lumen is not released yet. This page describes what it is for and how it will work, and it will be updated as the project progresses.
+</div>
+
+<h2>About</h2>
+<p>Lumen is a non-commercial, personal project built for a small group of friends who play on the same private Minecraft Java Edition server. It is not a commercial product and does not sell anything.</p>
+<p>The goal is simple: press <strong>Play</strong> and be in the server. No manual downloads, no manual updates, and no hunting for mods.</p>
+
+<h2>What it will do</h2>
 <ul>
-  <li>Signs each player in with their own Microsoft account.</li>
-  <li>Checks the server's modpack version and downloads updated mods, configs and resource packs from the server owner's own host.</li>
-  <li>Starts the official Minecraft game with NeoForge installed and joins the server.</li>
+  <li><strong>Sign in with your own Microsoft account.</strong> Lumen uses Microsoft's normal sign-in, so you log in with the account you already own.</li>
+  <li><strong>Keep the modpack up to date.</strong> On launch, Lumen compares your files with the server owner's published version and downloads only what changed.</li>
+  <li><strong>Start the official game and join the server.</strong> Lumen launches the official Minecraft game with NeoForge installed and connects you to the server.</li>
+  <li><strong>Support more than one server.</strong> Each server keeps its own modpack and settings, separate from the others.</li>
 </ul>
-<h2>What it does not do</h2>
+
+<h2>What it will not do</h2>
 <ul>
-  <li>It does not change gameplay or add cheats.</li>
-  <li>It does not store passwords.</li>
-  <li>It does not reuse another application's client ID.</li>
-  <li>It is not offered to the public.</li>
+  <li>It does not change gameplay, and it does not add cheats or hacks.</li>
+  <li>It does not store your Microsoft password. Sign-in is handled through Microsoft's own login.</li>
+  <li>It does not reuse another application's sign-in identity.</li>
+  <li>It does not download mods from unknown sources. Files come only from the server owner's host.</li>
 </ul>
-<p>Status: in development. This page will be updated as the project progresses.</p>
+
+<h2>Requirements</h2>
+<ul>
+  <li>A legitimate Minecraft Java Edition account.</li>
+  <li>A computer that can run Minecraft Java Edition.</li>
+  <li>An invitation from the server owner.</li>
+</ul>
+
+<h2>How to get it</h2>
+<p><span class="soon">Installation instructions are coming soon.</span></p>
+<p>Lumen is currently only available to friends of the server owner. If you've been invited and want access before release, contact the server owner directly.</p>
+
+<h2>Privacy</h2>
+<p>Lumen is designed to keep your data to a minimum:</p>
+<ul>
+  <li>Your sign-in is handled by Microsoft. Lumen does not receive or store your password.</li>
+  <li>Lumen only contacts the server owner's host for updates and the official Minecraft and NeoForge servers to download the game.</li>
+  <li>No analytics or tracking are included.</li>
+</ul>
+
+<h2>Project status</h2>
+<ul>
+  <li>Microsoft app registration: submitted for review.</li>
+  <li>Launcher: in development.</li>
+  <li>Public release: not planned until development and review are complete.</li>
+</ul>
+
+<footer>
+  Lumen is an independent, non-commercial project. It is not affiliated with, endorsed by, or sponsored by Mojang Studios, Microsoft, or NeoForge. Minecraft is a trademark of Mojang Studios.
+</footer>
+
 </body>
 </html>
